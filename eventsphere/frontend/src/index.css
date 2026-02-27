@@ -1,0 +1,207 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f4f6fb;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* ─── Navbar ─── */
+.navbar {
+  background: #1a1a2e;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.navbar-brand span { color: #6c63ff; }
+
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #fff; }
+
+/* ─── Container ─── */
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* ─── Page header ─── */
+.page-header { margin-bottom: 2rem; }
+.page-header h1 { font-size: 1.8rem; font-weight: 700; color: #1a1a2e; }
+.page-header p { color: #666; margin-top: 0.3rem; }
+
+/* ─── Cards ─── */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.event-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #6c63ff, #3b82f6);
+  padding: 1.2rem;
+  color: #fff;
+}
+
+.card-header h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.card-category {
+  display: inline-block;
+  background: rgba(255,255,255,0.25);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+.card-body { padding: 1.2rem; }
+.card-meta { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+.card-meta span { font-size: 0.85rem; color: #555; display: flex; align-items: center; gap: 0.4rem; }
+
+.seats-bar { background: #eee; border-radius: 20px; height: 6px; margin-bottom: 0.3rem; }
+.seats-fill { background: #6c63ff; height: 6px; border-radius: 20px; transition: width 0.4s; }
+.seats-text { font-size: 0.78rem; color: #888; }
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: #6c63ff; color: #fff; }
+.btn-danger  { background: #ef4444; color: #fff; }
+.btn-success { background: #22c55e; color: #fff; }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid #6c63ff;
+  color: #6c63ff;
+}
+.btn-sm { padding: 0.35rem 0.85rem; font-size: 0.8rem; }
+.btn-full { width: 100%; text-align: center; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─── Detail page ─── */
+.event-detail { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden; }
+.detail-banner { background: linear-gradient(135deg, #6c63ff, #3b82f6); padding: 2.5rem 2rem; color: #fff; }
+.detail-banner h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1.5rem 2rem; border-bottom: 1px solid #f0f0f0; }
+.detail-meta .meta-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; color: #444; }
+.detail-description { padding: 1.5rem 2rem; line-height: 1.7; color: #555; }
+.detail-actions { padding: 1.5rem 2rem; background: #f9f9ff; border-top: 1px solid #eee; }
+
+/* ─── Form ─── */
+.form-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 2rem; max-width: 540px; margin: 0 auto; }
+.form-card h2 { font-size: 1.3rem; margin-bottom: 1.5rem; color: #1a1a2e; }
+
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.4rem; color: #333; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: #6c63ff; }
+.form-group textarea { resize: vertical; min-height: 90px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ─── Alert ─── */
+.alert { padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem; }
+.alert-success { background: #dcfce7; color: #166534; }
+.alert-error   { background: #fee2e2; color: #991b1b; }
+.alert-info    { background: #dbeafe; color: #1e40af; }
+
+/* ─── Table ─── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid #f0f0f0; font-size: 0.88rem; }
+th { background: #f8f8ff; font-weight: 600; color: #444; }
+tr:hover td { background: #f9f9ff; }
+
+/* ─── Badge ─── */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.badge-blue   { background: #dbeafe; color: #1d4ed8; }
+.badge-green  { background: #dcfce7; color: #166534; }
+.badge-purple { background: #ede9fe; color: #6d28d9; }
+
+/* ─── Loading / Empty ─── */
+.loading { text-align: center; padding: 4rem; color: #888; }
+.empty-state { text-align: center; padding: 4rem; color: #aaa; }
+.empty-state h3 { margin-bottom: 0.5rem; }
+
+/* ─── Admin sidebar layout ─── */
+.admin-layout { display: flex; min-height: calc(100vh - 64px); }
+.admin-sidebar {
+  width: 220px;
+  background: #1a1a2e;
+  padding: 1.5rem 0;
+  flex-shrink: 0;
+}
+.admin-sidebar a {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+.admin-sidebar a:hover, .admin-sidebar a.active { background: #2d2d4e; color: #fff; }
+.admin-content { flex: 1; padding: 2rem; }
